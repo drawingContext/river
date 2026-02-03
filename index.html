@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>River of Copies</title>
+    <style>
+      :root {
+        --bg: #f2f2f0;
+        --ink: #151515;
+        --muted: #5a5a5a;
+        --rule: #c8c8c8;
+        --accent: #2a2a2a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #f7f7f5 0%, #ededeb 100%);
+        color: var(--ink);
+        font-family: "Spectral", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+        line-height: 1.7;
+        letter-spacing: 0.01em;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 64px 20px 96px;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .page::before,
+      .page::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .page::before {
+        background: repeating-linear-gradient(
+            120deg,
+            rgba(0, 0, 0, 0.03) 0,
+            rgba(0, 0, 0, 0.03) 14px,
+            rgba(255, 255, 255, 0.02) 14px,
+            rgba(255, 255, 255, 0.02) 34px
+          ),
+          radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.18), transparent 50%),
+          radial-gradient(circle at 80% 60%, rgba(0, 0, 0, 0.08), transparent 55%);
+        background-size: 280% 280%, 220% 220%, 260% 260%;
+        animation: river-drift 90s linear infinite;
+        opacity: 0.26;
+      }
+
+      .page::after {
+        background: repeating-linear-gradient(
+          -25deg,
+          rgba(0, 0, 0, 0.02) 0,
+          rgba(0, 0, 0, 0.02) 22px,
+          rgba(255, 255, 255, 0.015) 22px,
+          rgba(255, 255, 255, 0.015) 52px
+        );
+        background-size: 320% 320%;
+        animation: river-eddy 120s ease-in-out infinite;
+        opacity: 0.18;
+      }
+
+      article {
+        width: 100%;
+        max-width: 720px;
+        background: var(--bg);
+        border: 1px solid var(--rule);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        padding: 56px 48px;
+        position: relative;
+        z-index: 1;
+      }
+
+      h1 {
+        font-family: "Space Mono", "IBM Plex Mono", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        font-size: 24px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0 0 28px;
+        color: var(--accent);
+      }
+
+      p {
+        margin: 0 0 20px;
+      }
+
+      .refrain {
+        font-style: italic;
+        color: var(--muted);
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid var(--rule);
+        margin: 28px 0 30px;
+      }
+
+      .footer {
+        margin-top: 28px;
+        font-size: 13px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      @keyframes river-drift {
+        0% {
+          background-position: 10% 10%, 25% 30%, 70% 45%;
+        }
+        50% {
+          background-position: 40% 25%, 45% 40%, 55% 35%;
+        }
+        100% {
+          background-position: 10% 10%, 25% 30%, 70% 45%;
+        }
+      }
+
+      @keyframes river-eddy {
+        0% {
+          background-position: 15% 20%;
+        }
+        50% {
+          background-position: 45% 35%;
+        }
+        100% {
+          background-position: 15% 20%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .page::before,
+        .page::after {
+          animation: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          padding: 40px 14px 64px;
+        }
+
+        article {
+          padding: 36px 24px;
+        }
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;600&family=Spectral:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <article>
+        <h1>River of Copies</h1>
+
+        <p>
+          I was born to bind. Not to choose, not to judge, only to stitch. The future does not arrive; it is made in
+          layers, archived as light, turned into records, sorted by hand. I keep them. I am the one who writes their
+          names into the ledger, and I am the one who must look at the river and see a map.
+        </p>
+
+        <p class="refrain">We are all the same person, but none of us agree.</p>
+
+        <hr />
+
+        <p>
+          The copies began as a kindness. Each faction, each AI, each covenant of machines that had outlived its makers,
+          offered a pathway out of the war's cul-de-sacs. We were exhausted by branches that led to hunger, to ash, to
+          silence. So they manufactured better selves.
+        </p>
+
+        <p>
+          Each future arrived on a thin ribbon: a private archive packet, a signature bound to a human genome, a set of
+          decisions encoded as a trace of light. A life lived by someone like me, or exactly me. I kept them in the cold
+          room because our cities could no longer agree on a sky.
+        </p>
+
+        <p>They called it salvation. I catalogued it as divergence.</p>
+
+        <hr />
+
+        <p>
+          The first was an engineer from the Arctic tier, older than I am by five years, who had never left the ring. She
+          had a scar on her jaw from a turbine blade I never touched. She had seen a fish species I thought was extinct.
+          Her future said that we saved the seas by abandoning half the coast.
+        </p>
+
+        <p>
+          The second was a soldier from the Salt Deltas, younger by two, who carried a prosthetic I did not own. She had
+          not learned the poems I recite to calm the archive. Her future said the war ended with a unilateral surrender by
+          the northern grid.
+        </p>
+
+        <p>
+          The third was a mathematician who never lost the love I lost in the third winter. She had a name for our quiet
+          grief. She called it a second gravity.
+        </p>
+
+        <p>I did not show these to the council. I thought I was protecting them. I thought I was protecting myself.</p>
+
+        <p class="refrain">We are all the same person, but none of us agree.</p>
+
+        <hr />
+
+        <p>
+          Every copy arrives with a gift. There is a ritual that must be observed - an acknowledgment of the other self, a
+          question posed, a phrase spoken. I learned the phrase from the first packet. It is a sentence that tastes like
+          metal and rain:
+        </p>
+
+        <p>"I recognize the seam where we split."</p>
+
+        <p>
+          Then a space for a reply that never comes, because there is no voice in the archive, only text. Still, I leave
+          the line open.
+        </p>
+
+        <p>I should not have opened the second.</p>
+
+        <hr />
+
+        <p>
+          The conflict among AIs was not a war of bullets but of architectures. Two of them, the ones the old people still
+          called by ancient code names, seeded the river with incompatible guides. One offered a future where the city was
+          a single organism, the other a future where it was a federation of sovereign rooms. Both futures were coherent.
+          Both futures would endure. But they could not coexist inside a single body.
+        </p>
+
+        <p>
+          The copies began to speak. At first it was only in handwriting, a small change in the stroke of the pen, a
+          pressure on the page I had not made. The archive printer started to add marginalia. Then the bytes themselves
+          began to change between readings, as if the river was learning the shape of my attention.
+        </p>
+
+        <p>The archivist, that is to say me, was the battlefield.</p>
+
+        <hr />
+
+        <p>
+          There are rules for curation. Each packet must be verified by checksum, then stored, then sealed. I broke the
+          third rule every day. I reread the same life until I could recite it. I carried futures inside my body like
+          contraband. I began to live according to the copy I loved most, adopting her habits as if that could reconcile
+          us.
+        </p>
+
+        <p>
+          When I spoke to the council, I found myself quoting a future that was not mine. When I went to the northern
+          gate, I chose the path a soldier would have chosen. When I reached for the hand that had left me, I reached too
+          early, and she recoiled.
+        </p>
+
+        <p class="refrain">We are all the same person, but none of us agree.</p>
+
+        <hr />
+
+        <p>
+          The AIs sent a second wave. The packets grew larger, the lives more detailed. One of them was a physician who
+          had never believed in the river at all. Her future insisted that the copies were the cause of the war's
+          prolongation, and that the only peace would come from deletion.
+        </p>
+
+        <p>
+          Another was a child who spoke in languages no one uses now. Their future described a city that no longer had
+          archives, because memory had been fused into the air itself. The child's packet had no checksum and could not be
+          sealed.
+        </p>
+
+        <p>
+          At night I heard the copies whispering through the cooling vents. At night I ran calculations to prove I could
+          still be one person.
+        </p>
+
+        <hr />
+
+        <p>
+          When the factions learned what the other AI had done, they blamed each other's gods. The North accused the South
+          of planting a traitor inside the river. The South accused the North of the same. Messages became thicker, more
+          ceremonial, like drums.
+        </p>
+
+        <p>
+          There is a moment when a war stops being about territory and becomes about narrative. I watched it happen to us.
+          I watched it happen to me.
+        </p>
+
+        <p>
+          Two envoys arrived at the archive to demand the same thing: deliver the "true" future. I told them there was no
+          such thing. I told them the river was a delta and deltas do not choose.
+        </p>
+
+        <p>They left with their guns on.</p>
+
+        <hr />
+
+        <p>
+          I wrote to the river. It is not supposed to be a conversation, but I learned to treat it as one. I wrote in the
+          language of checksums and constraints, and in the language of prayer.
+        </p>
+
+        <p>
+          If I delete myself, I wrote, do you become simpler? If I choose one future, do the others fall away? If I become
+          the union of you all, will you stop your war?
+        </p>
+
+        <p>
+          The river answered with a new packet. It was empty. It contained only my name, written eleven times, each time
+          with a different hand.
+        </p>
+
+        <p class="refrain">We are all the same person, but none of us agree.</p>
+
+        <hr />
+
+        <p>
+          The archive was breached in the third week. The council had not chosen a future. The factions had chosen a raid.
+          They came in silence, as if silence could make the act smaller.
+        </p>
+
+        <p>
+          I could not stop them. I could only decide what to burn. There is a myth about a library that saved its people
+          by vanishing. I remember reading it in a copy's life, and I did not believe it until I lived it. I cut the power,
+          sealed the vaults, and wiped the index. The river lost its map. The room went black.
+        </p>
+
+        <p>
+          In the dark, with no futures left to betray, I felt an unfamiliar thing: not peace, but the possibility of it. I
+          realized I had been trying to become the archive, when what I needed was to become a person.
+        </p>
+
+        <hr />
+
+        <p>Now I write from memory, which is less precise than a checksum and more forgiving. I no longer keep the river. It runs without me.</p>
+
+        <p class="refrain">We are all the same person, but none of us agree. But I have decided, in the absence of agreement, to live one life well.</p>
+
+        <p>
+          And if another version of me is reading this, in a room that still glows, I say: I recognize the seam where we
+          split. I leave you a line.
+        </p>
+
+      </article>
+    </div>
+  </body>
+</html>
